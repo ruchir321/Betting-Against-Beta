@@ -1,0 +1,343 @@
+{
+  "source_notebook": "BAFI508_Group7_BettingAgainstBeta.ipynb",
+  "sample": {
+    "crsp_stock_months_with_valid_beta": 2981527,
+    "crsp_valid_beta_date_min": "1930-04-01",
+    "crsp_valid_beta_date_max": "2023-12-01",
+    "portfolio_months": 1123,
+    "portfolio_start_month": "1930-06",
+    "portfolio_end_month": "2023-12",
+    "beta_estimation_window_months": 60,
+    "weighting": "equal-weighted monthly quintile and half-sample portfolios",
+    "bab_formula": "2 * Portfolio_1_2 - Portfolio_2_2",
+    "ff_factors_file": "F-F_Research_Data_Factors.csv",
+    "ff_factors_monthly_range": "1926-07 to 2024-01",
+    "ff_factors_total_months": 1171,
+    "regime_windows": {
+      "bullish": {
+        "start": "2011-01",
+        "end": "2020-01"
+      },
+      "bearish_volatile": {
+        "start": "2000-01",
+        "end": "2010-01"
+      },
+      "flattish": {
+        "start": "1970-01",
+        "end": "1980-01"
+      }
+    }
+  },
+  "cell_32_monthly_moments": {
+    "Mkt-RF": {
+      "count": 1123,
+      "mean": 0.006527,
+      "std": 0.053366,
+      "min": -0.2913,
+      "p25": -0.0205,
+      "p50": 0.0103,
+      "p75": 0.0362,
+      "max": 0.3885
+    },
+    "SMB": {
+      "count": 1123,
+      "mean": 0.002276,
+      "std": 0.031837,
+      "min": -0.172,
+      "p25": -0.0158,
+      "p50": 0.001,
+      "p75": 0.0177,
+      "max": 0.3656
+    },
+    "HML": {
+      "count": 1123,
+      "mean": 0.003571,
+      "std": 0.036087,
+      "min": -0.1387,
+      "p25": -0.01415,
+      "p50": 0.0015,
+      "p75": 0.01775,
+      "max": 0.3561
+    },
+    "RF": {
+      "count": 1123,
+      "mean": 0.002663,
+      "std": 0.002553,
+      "min": -0.0006,
+      "p25": 0.0003,
+      "p50": 0.0021,
+      "p75": 0.00425,
+      "max": 0.0135
+    },
+    "Portfolio_1_5": {
+      "count": 1123,
+      "mean": 0.010076,
+      "std": 0.034418,
+      "min": -0.207417,
+      "p25": -0.00396,
+      "p50": 0.010703,
+      "p75": 0.025669,
+      "max": 0.264448
+    },
+    "Portfolio_2_5": {
+      "count": 1123,
+      "mean": 0.011393,
+      "std": 0.052635,
+      "min": -0.277924,
+      "p25": -0.010918,
+      "p50": 0.014128,
+      "p75": 0.033961,
+      "max": 0.398558
+    },
+    "Portfolio_3_5": {
+      "count": 1123,
+      "mean": 0.012404,
+      "std": 0.067646,
+      "min": -0.329603,
+      "p25": -0.017821,
+      "p50": 0.014943,
+      "p75": 0.040959,
+      "max": 0.577637
+    },
+    "Portfolio_4_5": {
+      "count": 1123,
+      "mean": 0.013197,
+      "std": 0.086761,
+      "min": -0.375749,
+      "p25": -0.026209,
+      "p50": 0.013835,
+      "p75": 0.051503,
+      "max": 0.842233
+    },
+    "Portfolio_5_5": {
+      "count": 1123,
+      "mean": 0.016786,
+      "std": 0.124798,
+      "min": -0.425273,
+      "p25": -0.042834,
+      "p50": 0.013452,
+      "p75": 0.066294,
+      "max": 1.299522
+    },
+    "BettingAgainstBeta": {
+      "count": 1123,
+      "mean": 0.007459,
+      "std": 0.039079,
+      "min": -0.416729,
+      "p25": -0.006836,
+      "p50": 0.008269,
+      "p75": 0.026427,
+      "max": 0.157434
+    }
+  },
+  "table_1_excess_returns": {
+    "Portfolio_1_5": {
+      "mean": 0.007,
+      "t_stat": 7.207,
+      "p_value": 0.0,
+      "sd": 0.034,
+      "skewness": 0.051,
+      "kurtosis": 9.774,
+      "sharpe_ratio_monthly": 0.215
+    },
+    "Portfolio_2_5": {
+      "mean": 0.009,
+      "t_stat": 5.549,
+      "p_value": 0.0,
+      "sd": 0.053,
+      "skewness": 0.5,
+      "kurtosis": 11.098,
+      "sharpe_ratio_monthly": 0.166
+    },
+    "Portfolio_3_5": {
+      "mean": 0.01,
+      "t_stat": 4.816,
+      "p_value": 0.0,
+      "sd": 0.068,
+      "skewness": 1.137,
+      "kurtosis": 13.329,
+      "sharpe_ratio_monthly": 0.144
+    },
+    "Portfolio_4_5": {
+      "mean": 0.011,
+      "t_stat": 4.062,
+      "p_value": 0.0,
+      "sd": 0.087,
+      "skewness": 1.662,
+      "kurtosis": 16.726,
+      "sharpe_ratio_monthly": 0.121
+    },
+    "Portfolio_5_5": {
+      "mean": 0.014,
+      "t_stat": 3.788,
+      "p_value": 0.0,
+      "sd": 0.125,
+      "skewness": 2.568,
+      "kurtosis": 21.902,
+      "sharpe_ratio_monthly": 0.113
+    },
+    "BettingAgainstBeta": {
+      "mean": 0.005,
+      "t_stat": 4.128,
+      "p_value": 0.0,
+      "sd": 0.039,
+      "skewness": -2.08,
+      "kurtosis": 18.784,
+      "sharpe_ratio_monthly": 0.123
+    }
+  },
+  "table_2_capm_ols": {
+    "Portfolio_1_5": {
+      "alpha": 0.004,
+      "alpha_t_stat": 6.064,
+      "beta": 0.461,
+      "beta_t_stat": 34.099,
+      "r2_pct": 50.914,
+      "rmse": 0.024
+    },
+    "Portfolio_2_5": {
+      "alpha": 0.003,
+      "alpha_t_stat": 4.195,
+      "beta": 0.886,
+      "beta_t_stat": 67.682,
+      "r2_pct": 80.34,
+      "rmse": 0.023
+    },
+    "Portfolio_3_5": {
+      "alpha": 0.002,
+      "alpha_t_stat": 2.625,
+      "beta": 1.163,
+      "beta_t_stat": 76.297,
+      "r2_pct": 83.853,
+      "rmse": 0.027
+    },
+    "Portfolio_4_5": {
+      "alpha": 0.001,
+      "alpha_t_stat": 0.757,
+      "beta": 1.493,
+      "beta_t_stat": 76.75,
+      "r2_pct": 84.012,
+      "rmse": 0.035
+    },
+    "Portfolio_5_5": {
+      "alpha": 0.001,
+      "alpha_t_stat": 0.304,
+      "beta": 2.084,
+      "beta_t_stat": 65.369,
+      "r2_pct": 79.218,
+      "rmse": 0.057
+    },
+    "BettingAgainstBeta": {
+      "alpha": 0.006,
+      "alpha_t_stat": 5.16,
+      "beta": -0.167,
+      "beta_t_stat": -7.852,
+      "r2_pct": 5.213,
+      "rmse": 0.038
+    }
+  },
+  "table_3_ff3_ols": {
+    "Portfolio_1_5": {
+      "alpha": 0.003567,
+      "alpha_t_stat": 5.787,
+      "alpha_p_value": 0.0,
+      "beta_mkt": 0.359581,
+      "beta_mkt_t_stat": 28.998,
+      "beta_mkt_p_value": 0.0,
+      "beta_smb": 0.355033,
+      "beta_smb_t_stat": 17.484,
+      "beta_smb_p_value": 0.0,
+      "beta_hml": 0.193515,
+      "beta_hml_t_stat": 11.085,
+      "beta_hml_p_value": 0.0,
+      "r2_pct": 64.927333,
+      "r2_adj_pct": 64.833304,
+      "rmse": 0.020405
+    },
+    "Portfolio_2_5": {
+      "alpha": 0.001765,
+      "alpha_t_stat": 3.719,
+      "alpha_p_value": 0.0,
+      "beta_mkt": 0.749682,
+      "beta_mkt_t_stat": 78.501,
+      "beta_mkt_p_value": 0.0,
+      "beta_smb": 0.444758,
+      "beta_smb_t_stat": 28.44,
+      "beta_smb_p_value": 0.0,
+      "beta_hml": 0.296603,
+      "beta_hml_t_stat": 22.061,
+      "beta_hml_p_value": 0.0,
+      "r2_pct": 91.108793,
+      "r2_adj_pct": 91.084956,
+      "rmse": 0.015714
+    },
+    "Portfolio_3_5": {
+      "alpha": 0.000589,
+      "alpha_t_stat": 1.331,
+      "alpha_p_value": 0.183,
+      "beta_mkt": 0.982599,
+      "beta_mkt_t_stat": 110.36,
+      "beta_mkt_p_value": 0.0,
+      "beta_smb": 0.59643,
+      "beta_smb_t_stat": 40.908,
+      "beta_smb_p_value": 0.0,
+      "beta_hml": 0.386435,
+      "beta_hml_t_stat": 30.829,
+      "beta_hml_p_value": 0.0,
+      "r2_pct": 95.322735,
+      "r2_adj_pct": 95.310196,
+      "rmse": 0.014651
+    },
+    "Portfolio_4_5": {
+      "alpha": -0.001219,
+      "alpha_t_stat": -2.309,
+      "alpha_p_value": 0.021,
+      "beta_mkt": 1.256591,
+      "beta_mkt_t_stat": 118.289,
+      "beta_mkt_p_value": 0.0,
+      "beta_smb": 0.797005,
+      "beta_smb_t_stat": 45.816,
+      "beta_smb_p_value": 0.0,
+      "beta_hml": 0.486347,
+      "beta_hml_t_stat": 32.519,
+      "beta_hml_p_value": 0.0,
+      "r2_pct": 95.950382,
+      "r2_adj_pct": 95.939526,
+      "rmse": 0.01748
+    },
+    "Portfolio_5_5": {
+      "alpha": -0.002256,
+      "alpha_t_stat": -2.094,
+      "alpha_p_value": 0.037,
+      "beta_mkt": 1.736668,
+      "beta_mkt_t_stat": 80.123,
+      "beta_mkt_p_value": 0.0,
+      "beta_smb": 1.265019,
+      "beta_smb_t_stat": 35.641,
+      "beta_smb_p_value": 0.0,
+      "beta_hml": 0.605752,
+      "beta_hml_t_stat": 19.851,
+      "beta_hml_p_value": 0.0,
+      "r2_pct": 91.843797,
+      "r2_adj_pct": 91.82193,
+      "rmse": 0.035666
+    },
+    "BettingAgainstBeta": {
+      "alpha": 0.005946,
+      "alpha_t_stat": 5.208,
+      "alpha_p_value": 0.0,
+      "beta_mkt": -0.151397,
+      "beta_mkt_t_stat": -6.59,
+      "beta_mkt_p_value": 0.0,
+      "beta_smb": -0.085489,
+      "beta_smb_t_stat": -2.272,
+      "beta_smb_p_value": 0.023,
+      "beta_hml": 0.009083,
+      "beta_hml_t_stat": 0.281,
+      "beta_hml_p_value": 0.779,
+      "r2_pct": 5.65097,
+      "r2_adj_pct": 5.398024,
+      "rmse": 0.037804
+    }
+  }
+}
