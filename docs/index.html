@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Betting Against Beta — Live Empirical Tracker</title>
+  <meta name="description" content="Live-wired Betting Against Beta (BAB) factor dashboard tracking AQR global BAB factors and Kenneth French beta-sorted portfolios through the latest monthly release.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>LIVE FACTOR MONITOR</span>
+          <span class="divider">/</span>
+          <span id="meta-latest-badge">Loading latest month...</span>
+        </div>
+        <h1>Betting Against Beta</h1>
+        <p class="subtitle">
+          Live-wired empirical tracker extending the UBC Sauder BAFI-508 study (1930–2023) with monthly AQR BAB equity factors and Kenneth R. French beta-sorted portfolios.
+        </p>
+      </div>
+      <div class="meta-panel">
+        <div class="meta-row">
+          <span class="meta-label">Last Refreshed</span>
+          <span class="meta-val mono" id="meta-refreshed">—</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Out-of-Sample Window</span>
+          <span class="meta-val mono" id="meta-oos-window">2024-01 to —</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Classroom Baseline</span>
+          <span class="meta-val mono">1930-06 to 2023-12 (Frozen)</span>
+        </div>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <section class="kpi-grid" aria-label="Headline live metrics">
+      <article class="kpi-card">
+        <div class="kpi-label">AQR USA BAB · Full Sample</div>
+        <div class="kpi-value mono" id="kpi-usa-full-alpha">—</div>
+        <div class="kpi-sub" id="kpi-usa-full-sub">CAPM Alpha (Ann.) · Loading...</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">AQR USA BAB · Post-2023 OOS</div>
+        <div class="kpi-value mono" id="kpi-usa-oos-ret">—</div>
+        <div class="kpi-sub" id="kpi-usa-oos-sub">Ann. Return since Jan 2024</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Latest Month &amp; YTD</div>
+        <div class="kpi-value mono" id="kpi-usa-latest">—</div>
+        <div class="kpi-sub" id="kpi-usa-ytd">YTD Return · Loading...</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">AQR USA Max Drawdown</div>
+        <div class="kpi-value mono" id="kpi-usa-mdd">—</div>
+        <div class="kpi-sub" id="kpi-usa-mdd-sub">Peak to Trough · Loading...</div>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <!-- Cumulative Growth Panel -->
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <div>
+            <h2>Cumulative Growth of $1</h2>
+            <p class="panel-desc" id="cum-chart-desc">Interactive monthly cumulative wealth trajectories.</p>
+          </div>
+          <div class="controls-row">
+            <div class="segmented" role="tablist" aria-label="Cumulative chart view" id="cum-tabs">
+              <button class="seg-btn active" data-view="oos" role="tab" aria-selected="true">Post-2023 OOS</button>
+              <button class="seg-btn" data-view="usa" role="tab" aria-selected="false">USA Full (1930–)</button>
+              <button class="seg-btn" data-view="regions" role="tab" aria-selected="false">Global Regions</button>
+              <button class="seg-btn" data-view="kf" role="tab" aria-selected="false">KF Beta Quintiles</button>
+            </div>
+            <div class="segmented" aria-label="Y-axis scale" id="scale-toggle">
+              <button class="seg-btn active" data-scale="linear">Linear</button>
+              <button class="seg-btn" data-scale="log">Log</button>
+            </div>
+          </div>
+        </div>
+        <div class="legend" id="cum-legend"></div>
+        <div class="chart-wrap" id="cum-chart-wrap">
+          <svg id="cum-chart" class="chart-svg" viewBox="0 0 960 340" preserveAspectRatio="none" role="img" aria-label="Cumulative growth chart"></svg>
+          <div class="tooltip" id="cum-tooltip" hidden></div>
+        </div>
+      </section>
+
+      <!-- Rolling 60-Month Panel -->
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <div>
+            <h2>Rolling 60-Month Risk-Adjusted Performance (AQR USA)</h2>
+            <p class="panel-desc">Time-varying Sharpe ratio, annualized CAPM alpha, and drawdown regime shifts across 95+ years.</p>
+          </div>
+          <div class="controls-row">
+            <div class="segmented" id="rolling-tabs">
+              <button class="seg-btn active" data-metric="sharpeAnnual">Rolling 60M Sharpe</button>
+              <button class="seg-btn" data-metric="capmAlphaAnnual">Rolling 60M CAPM Alpha</button>
+              <button class="seg-btn" data-metric="drawdown">Drawdown (%)</button>
+            </div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="rolling-chart-wrap">
+          <svg id="rolling-chart" class="chart-svg" viewBox="0 0 960 260" preserveAspectRatio="none" role="img" aria-label="Rolling 60-month performance chart"></svg>
+          <div class="tooltip" id="rolling-tooltip" hidden></div>
+        </div>
+      </section>
+
+      <!-- Global AQR Scorecard -->
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <div>
+            <h2>Global AQR BAB Factor Scorecard</h2>
+            <p class="panel-desc">Self-financing long low-beta / short high-beta equity factors across developed markets (CAPM &amp; FF3 OLS).</p>
+          </div>
+          <div class="controls-row">
+            <div class="segmented" id="region-window-toggle">
+              <button class="seg-btn active" data-window="fullSample">Full Sample</button>
+              <button class="seg-btn" data-window="post2023">Post-2023 OOS</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="regions-table">
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th>Sample</th>
+                <th class="num">N</th>
+                <th class="num">Ann. Ret</th>
+                <th class="num">Ann. Vol</th>
+                <th class="num">Sharpe</th>
+                <th class="num">CAPM Alpha (t)</th>
+                <th class="num">FF3 Alpha (t)</th>
+                <th class="num">Mkt Beta</th>
+                <th class="num">Max DD</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Ken French Security Market Line + Quintiles Table -->
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <div>
+            <h2>Kenneth French Beta-Sorted Quintiles &amp; Security Market Line</h2>
+            <p class="panel-desc">Empirical flattening of the CAPM Security Market Line (excess returns over 1-month T-Bill, 1963–latest).</p>
+          </div>
+          <div class="controls-row">
+            <div class="segmented" id="kf-weight-toggle">
+              <button class="seg-btn active" data-weight="valueWeighted">Value-Weighted</button>
+              <button class="seg-btn" data-weight="equalWeighted">Equal-Weighted</button>
+            </div>
+            <div class="segmented" id="kf-window-toggle">
+              <button class="seg-btn active" data-window="fullSample">Full (1963–)</button>
+              <button class="seg-btn" data-window="post2023">Post-2023 OOS</button>
+            </div>
+          </div>
+        </div>
+        <div class="sml-layout">
+          <div class="sml-chart-box">
+            <div class="chart-wrap" id="sml-chart-wrap">
+              <svg id="sml-chart" class="chart-svg" viewBox="0 0 440 290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Security Market Line scatter plot"></svg>
+              <div class="tooltip" id="sml-tooltip" hidden></div>
+            </div>
+            <p class="chart-footnote">Dashed line shows theoretical CAPM SML anchored at the sample market excess return. Low-beta quintiles sit above the line (positive alpha).</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="kf-table">
+              <thead>
+                <tr>
+                  <th>Portfolio</th>
+                  <th class="num">Ann. Excess</th>
+                  <th class="num">Sharpe</th>
+                  <th class="num">CAPM Beta</th>
+                  <th class="num">CAPM Alpha (t)</th>
+                  <th class="num">FF3 Alpha (t)</th>
+                  <th class="num">R² (%)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Market Regimes -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Market Regime Performance</h2>
+            <p class="panel-desc">AQR USA BAB vs. US Market Excess Return across canonical regimes.</p>
+          </div>
+        </div>
+        <div class="regime-list" id="regime-list"></div>
+      </section>
+
+      <!-- Classroom Baseline Comparison -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Frozen BAFI-508 Classroom Baseline</h2>
+            <p class="panel-desc">Preserved UBC Sauder CRSP replication (<code>summary_tables.json</code>) vs. live AQR USA factor.</p>
+          </div>
+        </div>
+        <div id="baseline-card" class="baseline-content"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-sources" id="footer-sources">
+        Sources: AQR Capital Management (BAB Equity Factors), Kenneth R. French Data Library (Beta Portfolios &amp; FF3 Factors), UBC Sauder BAFI-508 frozen replication.
+      </div>
+      <div class="footer-note">
+        Zero-server-cost static dashboard · Refreshed monthly via GitHub Actions on the 5th of each month.
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

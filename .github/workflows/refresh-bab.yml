@@ -1,0 +1,42 @@
+name: Refresh Live BAB Data
+
+on:
+  schedule:
+    # Run monthly on the 5th at 12:15 UTC after AQR and Ken French publish updates
+    - cron: "15 12 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-bab-live
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          enable-cache: true
+
+      - name: Refresh live BAB dataset
+        run: uv run scripts/refresh_bab_live.py
+
+      - name: Commit updated data if changed
+        run: |
+          if git diff --quiet docs/data/bab-live.json; then
+            echo "No changes in docs/data/bab-live.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/bab-live.json
+          LATEST=$(uv run python -c 'import json; d=json.load(open("docs/data/bab-live.json")); print(d["meta"]["sources"]["aqr_bab"]["latestMonth"])')
+          git commit -m "chore(data): refresh live BAB dataset through ${LATEST}"
+          git push
